@@ -1,0 +1,65 @@
+assets/external/
+*.py[cod]
+.states
+.web
+# segredos
+.env
+.env.*
+!.env.example
+segredos.env
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# dados (versionar só com pedido explícito, por arquivo, sem dado pessoal)
+data/
+dados/
+.dados_locais/
+*.csv
+*.parquet
+*.parquet.*
+*.csv.gz
+*.feather
+*.pkl
+*.xlsx
+*.dbc
+*.db
+!exemplo/matriculas_sinteticas.csv
+!exemplo/oof_sintetico.csv
+# referência de paridade gerada do app legado (só casos sintéticos)
+!tests/referencia_legado.csv
+
+# ambiente e gerados
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.web/
+.states/
+reflex.lock/
+.pytest_cache/
+*.log
+_tmp/
+_execucao/
+exemplo/_saidas/
+
+# pessoais do Claude
+CLAUDE.local.md
+.claude/settings.local.json
+
+# clone do app antigo, só consulta
+_legado
+
+# p2p_privado: segredos e dados reais nunca ficam aqui
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+token*.txt
+credentials.toml
+_execucao/
+exemplo/_saidas/
+exemplo/_saidas_agregadas/

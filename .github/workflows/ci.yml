@@ -1,0 +1,49 @@
+name: CI
+
+# Confere o projeto a cada push e pull request. Não publica nada: a imagem de produção
+# ainda é construída na própria VM (docs/deploy_vm.md). A migração para build no Actions
+# com publicação no GHCR está planejada para todos os apps da vm-apps-sp de uma vez.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes (paridade com o legado e tela)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pytest==9.2.0 scikit-learn==1.9.1 pandas==3.1.2
+      - run: python -m pytest
+
+  imagem:
+    name: Build da imagem Docker (sem publicar)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t abandono-unasus:ci .
+      - name: Subir e conferir /ping e a página
+        run: |
+          docker run -d --name app -p 127.0.0.1:3022:8000 --read-only --tmpfs /tmp \
+            --tmpfs /app/.states:uid=10001,gid=10001 --tmpfs /app/.web/backend:uid=10001,gid=10001 \
+            abandono-unasus:ci
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:3022/ping && break; sleep 2; done
+          curl -fs http://127.0.0.1:3022/ping | grep -q pong
+          curl -fs http://127.0.0.1:3022/ | grep -qi "<html"
+      - if: failure()
+        run: docker logs app || true

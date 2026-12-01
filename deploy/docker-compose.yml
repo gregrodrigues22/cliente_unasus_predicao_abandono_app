@@ -1,0 +1,28 @@
+# Roda na VM (vm-apps-sp), a partir de um clone do repositório. Dentro da pasta deploy/:
+#
+#   docker compose up -d --build
+#
+# Sobe só o app, em 127.0.0.1:3022. O Caddy do sistema da VM faz o HTTPS (Caddyfile.host.exemplo).
+# Nome fixo do projeto, para não colidir com outros composes da VM que também ficam em pastas "deploy".
+name: abandono-unasus
+services:
+  app:
+    build:
+      context: ..
+    image: abandono-unasus:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3022:8000"
+    mem_limit: 768m
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.states:uid=10001,gid=10001
+      - /app/.web/backend:uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }

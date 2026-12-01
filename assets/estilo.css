@@ -1,0 +1,4 @@
+body { font-family: "Inter", system-ui, sans-serif; }
+.titulo { font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; letter-spacing: -0.01em; }
+.rt-TabsTriggerInner, .rt-TabsTriggerInnerHidden { font-weight: 600; }
+.recharts-text { font-family: "Inter", system-ui, sans-serif; font-size: 11px; }

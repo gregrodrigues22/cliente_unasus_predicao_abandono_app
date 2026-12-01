@@ -1,0 +1,201 @@
+caso_id,status_formulario_inicial,matricula_ingresso_inicio_dias,aluno_profissional_profissao_descricao,hist_12m_conclusoes,hist_total_conclusoes,hist_total_abandonos,form_inicial_atual_q03_nivel_conhecimento,aluno_acesso_acesso_uf,aluno_profissional_escolaridade_descricao
+1,Respondeu formulário,365,Dentista,50,200,200,3.5,TO,Mestrado Acadêmico
+2,Respondeu formulário,0,Biólogo,1,3,0,10.0,BA,Doutorado
+3,Não respondeu,88,Enfermeiro,3,5,0,0.0,SC,Não identificado
+4,Respondeu formulário,361,Assistente Social,24,120,10,5.5,MS,Mestrado Acadêmico
+5,Respondeu formulário,150,Assistente Social,50,200,4,3.0,RR,Graduação Tecnológica
+6,Respondeu formulário,58,Terapeuta Ocupacional,32,40,10,7.0,PB,Especialização
+7,Não respondeu,123,Outros,50,200,200,0.0,AC,Não identificado
+8,Não respondeu,35,Auxiliar de Enfermagem,26,120,0,0.0,RO,Ensino Médio
+9,Não respondeu,318,Agente Comunitário de Saúde,0,0,1,0.0,AP,Mestrado Acadêmico
+10,Respondeu formulário,13,Não identificado,0,0,2,4.0,CE,Mestrado Profissional
+11,Não respondeu,154,Auxiliar de Enfermagem,1,2,1,0.0,ES,Graduação Tecnológica
+12,Respondeu formulário,289,Estudante,7,8,200,1.5,TO,Residência Multiprofissional
+13,Respondeu formulário,13,Biomédico,0,0,1,8.5,MG,Técnico de Nível Médio
+14,Respondeu formulário,356,Agente Comunitário de Saúde,0,5,0,2.0,TO,Mestrado Profissional
+15,Não respondeu,177,Técnico de Enfermagem,1,8,30,0.0,CE,Não identificado
+16,Não respondeu,191,Farmacêutico,1,2,200,0.0,RR,Técnico de Nível Médio
+17,Respondeu formulário,336,Fonoaudiólogo,2,15,2,3.0,PI,Residência Multiprofissional
+18,Não respondeu,361,Não identificado,16,40,10,0.0,RO,Ensino Fundamental
+19,Respondeu formulário,180,Outros,0,0,0,5.5,PR,Mestrado Profissional
+20,Respondeu formulário,336,Psicólogo,0,0,0,6.0,TO,Mestrado Acadêmico
+21,Respondeu formulário,121,Estudante,0,0,1,9.0,AM,Residência Médica
+22,Não respondeu,142,Agente Comunitário de Saúde,0,0,0,0.0,PA,Residência Médica
+23,Respondeu formulário,156,Biomédico,1,3,0,7.0,PE,Mestrado Acadêmico
+24,Respondeu formulário,204,Biólogo,8,15,0,9.0,DF,Não identificado
+25,Respondeu formulário,245,Fisioterapeuta,5,5,0,5.0,DF,Residência Multiprofissional
+26,Não respondeu,265,Auxiliar de Enfermagem,32,40,4,0.0,BA,Graduação Tecnológica
+27,Respondeu formulário,196,Fisioterapeuta,0,0,30,1.0,RS,Especialização
+28,Respondeu formulário,329,Nutricionista,0,1,0,7.0,SE,Ensino Médio
+29,Respondeu formulário,80,Biólogo,3,5,30,10.0,AL,Residência Multiprofissional
+30,Respondeu formulário,294,Fisioterapeuta,1,1,30,9.0,AP,Doutorado
+31,Respondeu formulário,115,Terapeuta Ocupacional,4,5,1,5.5,AC,Mestrado Profissional
+32,Não respondeu,273,Nutricionista,0,0,30,0.0,SC,Graduação Tecnológica
+33,Respondeu formulário,101,Fonoaudiólogo,14,120,200,3.5,AM,Ensino Médio
+34,Respondeu formulário,45,Médico,5,8,0,4.5,DF,Mestrado Profissional
+35,Não respondeu,89,Assistente Social,34,40,4,0.0,BA,Não identificado
+36,Não respondeu,351,Terapeuta Ocupacional,0,0,0,0.0,PB,Mestrado Acadêmico
+37,Não respondeu,85,Não identificado,0,1,0,0.0,RS,Ensino Fundamental
+38,Não respondeu,2,Não identificado,47,120,200,0.0,GO,Graduação
+39,Respondeu formulário,362,Outros,4,5,4,7.5,SP,Ensino Médio
+40,Respondeu formulário,67,Médico Veterinário,11,15,1,6.0,RO,Não identificado
+41,Respondeu formulário,218,Auxiliar de Enfermagem,50,120,0,5.0,AM,Ensino Fundamental
+42,Respondeu formulário,98,Médico,50,200,0,5.5,MA,Ensino Médio
+43,Não respondeu,152,Terapeuta Ocupacional,50,120,1,0.0,PA,Residência Médica
+44,Não respondeu,358,Fisioterapeuta,2,2,1,0.0,AL,Não identificado
+45,Não respondeu,307,Farmacêutico,1,2,2,0.0,CE,Residência Médica
+46,Respondeu formulário,356,Médico Veterinário,0,2,1,1.0,ES,Ensino Fundamental
+47,Não respondeu,121,Biomédico,9,15,0,0.0,SC,Residência Médica
+48,Não respondeu,327,Agente Comunitário de Saúde,45,120,0,0.0,RJ,Mestrado Profissional
+49,Não respondeu,60,Fisioterapeuta,8,8,2,0.0,PR,Não identificado
+50,Respondeu formulário,308,Não identificado,2,2,1,4.5,AM,Doutorado
+51,Respondeu formulário,123,Técnico de Enfermagem,50,200,30,2.5,PR,Ensino Médio
+52,Respondeu formulário,309,Outros,0,2,0,8.0,MG,Residência Multiprofissional
+53,Não respondeu,201,Psicólogo,50,200,4,0.0,RJ,Residência Médica
+54,Não respondeu,87,Nutricionista,50,120,30,0.0,DF,Mestrado Acadêmico
+55,Respondeu formulário,131,Outros,0,0,4,8.5,PE,Residência Médica
+56,Respondeu formulário,73,Médico,0,0,2,1.5,AL,Mestrado Profissional
+57,Não respondeu,125,Técnico de Enfermagem,0,0,10,0.0,SE,Especialização
+58,Respondeu formulário,42,Agente Comunitário de Saúde,0,0,1,9.0,AL,Ensino Médio
+59,Respondeu formulário,21,Biomédico,2,3,0,1.0,TO,Não identificado
+60,Respondeu formulário,2,Dentista,50,200,0,9.0,ES,Ensino Médio
+61,Não respondeu,349,Outros,0,0,0,0.0,MT,Residência Médica
+62,Não respondeu,304,Fonoaudiólogo,0,0,200,0.0,PA,Não identificado
+63,Respondeu formulário,61,Enfermeiro,3,3,4,9.5,SE,Mestrado Profissional
+64,Respondeu formulário,79,Farmacêutico,21,40,200,7.5,RJ,Graduação Tecnológica
+65,Respondeu formulário,173,Farmacêutico,5,5,1,2.5,RO,Técnico de Nível Médio
+66,Respondeu formulário,147,Biólogo,50,120,10,0.0,DF,Ensino Fundamental
+67,Respondeu formulário,343,Assistente Social,5,5,30,5.0,PE,Não identificado
+68,Não respondeu,100,Técnico de Enfermagem,0,1,0,0.0,DF,Ensino Fundamental
+69,Respondeu formulário,303,Estudante,0,0,2,3.5,PR,Mestrado Acadêmico
+70,Respondeu formulário,2,Técnico de Enfermagem,18,40,1,5.0,SE,Técnico de Nível Médio
+71,Respondeu formulário,234,Médico,3,3,0,7.5,CE,Ensino Médio
+72,Não respondeu,297,Psicólogo,11,120,10,0.0,PI,Ensino Fundamental
+73,Não respondeu,16,Profissionais de Educação Física,0,0,0,0.0,ES,Residência Médica
+74,Não respondeu,243,Nutricionista,50,200,30,0.0,MA,Graduação
+75,Não respondeu,210,Biomédico,1,1,10,0.0,TO,Não identificado
+76,Respondeu formulário,239,Nutricionista,4,5,200,3.5,SE,Graduação Tecnológica
+77,Respondeu formulário,317,Outros,12,15,0,5.0,BA,Não identificado
+78,Respondeu formulário,268,Fisioterapeuta,50,200,0,2.5,CE,Graduação
+79,Não respondeu,174,Fisioterapeuta,50,120,0,0.0,ES,Mestrado Profissional
+80,Respondeu formulário,108,Profissionais de Educação Física,0,0,10,1.0,GO,Graduação
+81,Respondeu formulário,356,Farmacêutico,32,40,10,4.5,AC,Especialização
+82,Respondeu formulário,133,Estudante,1,2,0,5.0,AP,Residência Médica
+83,Respondeu formulário,281,Biólogo,0,0,2,2.5,AM,Mestrado Profissional
+84,Respondeu formulário,320,Biólogo,1,3,0,2.0,PE,Mestrado Profissional
+85,Respondeu formulário,186,Biólogo,0,0,200,2.0,RS,Especialização
+86,Não respondeu,282,Farmacêutico,0,1,30,0.0,AL,Ensino Fundamental
+87,Não respondeu,13,Psicólogo,0,2,0,0.0,Não identificado,Ensino Fundamental
+88,Respondeu formulário,31,Psicólogo,0,1,30,9.5,PB,Especialização
+89,Não respondeu,242,Médico,3,8,2,0.0,SP,Residência Médica
+90,Respondeu formulário,363,Outros,0,0,0,2.5,PA,Doutorado
+91,Respondeu formulário,216,Estudante,0,1,30,7.0,SC,Doutorado
+92,Não respondeu,102,Fonoaudiólogo,0,0,30,0.0,RN,Graduação
+93,Não respondeu,179,Fisioterapeuta,1,1,30,0.0,SP,Técnico de Nível Médio
+94,Não respondeu,106,Enfermeiro,1,2,30,0.0,RJ,Técnico de Nível Médio
+95,Não respondeu,121,Agente Comunitário de Saúde,1,5,0,0.0,RO,Graduação Tecnológica
+96,Respondeu formulário,61,Fonoaudiólogo,39,120,10,0.5,MT,Graduação
+97,Respondeu formulário,236,Biomédico,4,40,1,3.5,Não identificado,Residência Multiprofissional
+98,Não respondeu,177,Fisioterapeuta,50,120,2,0.0,MA,Mestrado Acadêmico
+99,Respondeu formulário,91,Enfermeiro,0,0,30,1.0,CE,Residência Multiprofissional
+100,Não respondeu,52,Médico Veterinário,12,15,2,0.0,MS,Ensino Fundamental
+101,Respondeu formulário,126,Fisioterapeuta,50,120,0,8.0,ES,Mestrado Acadêmico
+102,Respondeu formulário,211,Outros,11,120,2,1.5,AL,Graduação Tecnológica
+103,Não respondeu,59,Médico Veterinário,2,2,1,0.0,RS,Residência Multiprofissional
+104,Respondeu formulário,195,Terapeuta Ocupacional,2,8,2,0.0,Não identificado,Mestrado Acadêmico
+105,Respondeu formulário,96,Biomédico,14,40,2,9.0,GO,Graduação
+106,Respondeu formulário,22,Outros,12,200,2,0.5,RR,Mestrado Acadêmico
+107,Respondeu formulário,44,Terapeuta Ocupacional,50,200,30,7.0,GO,Técnico de Nível Médio
+108,Não respondeu,91,Não identificado,8,8,0,0.0,AP,Doutorado
+109,Não respondeu,111,Fisioterapeuta,8,40,10,0.0,AC,Não identificado
+110,Respondeu formulário,28,Nutricionista,19,40,2,3.5,PR,Técnico de Nível Médio
+111,Respondeu formulário,223,Dentista,0,5,0,5.0,MS,Ensino Médio
+112,Respondeu formulário,328,Farmacêutico,2,8,0,1.5,Não identificado,Técnico de Nível Médio
+113,Não respondeu,31,Fisioterapeuta,3,5,0,0.0,PB,Doutorado
+114,Respondeu formulário,13,Profissionais de Educação Física,4,5,0,3.0,MS,Não identificado
+115,Respondeu formulário,319,Estudante,0,0,1,0.5,MG,Residência Médica
+116,Respondeu formulário,112,Farmacêutico,15,15,0,2.0,RO,Residência Médica
+117,Não respondeu,80,Dentista,15,120,0,0.0,SE,Especialização
+118,Não respondeu,9,Biomédico,1,3,2,0.0,Não identificado,Ensino Médio
+119,Não respondeu,23,Nutricionista,1,3,200,0.0,BA,Graduação
+120,Não respondeu,54,Auxiliar de Enfermagem,1,1,2,0.0,BA,Mestrado Acadêmico
+121,Respondeu formulário,140,Outros,8,8,2,10.0,TO,Técnico de Nível Médio
+122,Respondeu formulário,130,Médico,3,5,1,5.5,CE,Especialização
+123,Não respondeu,191,Enfermeiro,0,0,4,0.0,Não identificado,Graduação Tecnológica
+124,Respondeu formulário,329,Não identificado,36,120,30,3.0,GO,Não identificado
+125,Não respondeu,364,Biólogo,14,15,2,0.0,PE,Mestrado Acadêmico
+126,Respondeu formulário,304,Farmacêutico,4,8,30,1.5,MA,Não identificado
+127,Respondeu formulário,68,Técnico de Enfermagem,50,120,4,9.0,RO,Graduação
+128,Respondeu formulário,220,Enfermeiro,5,5,0,8.5,Não identificado,Mestrado Profissional
+129,Não respondeu,332,Farmacêutico,0,0,10,0.0,MG,Residência Médica
+130,Respondeu formulário,147,Dentista,1,3,0,7.0,RN,Especialização
+131,Respondeu formulário,314,Agente Comunitário de Saúde,17,40,0,7.0,MT,Graduação Tecnológica
+132,Respondeu formulário,218,Médico Veterinário,1,2,1,6.0,ES,Graduação Tecnológica
+133,Respondeu formulário,13,Nutricionista,0,0,30,4.5,MG,Especialização
+134,Não respondeu,306,Fisioterapeuta,5,5,0,0.0,RS,Doutorado
+135,Respondeu formulário,281,Auxiliar de Enfermagem,0,1,0,6.5,PI,Ensino Médio
+136,Respondeu formulário,13,Assistente Social,1,1,1,0.0,RS,Residência Médica
+137,Respondeu formulário,120,Técnico de Enfermagem,1,40,200,0.0,AM,Doutorado
+138,Respondeu formulário,333,Nutricionista,50,200,10,9.5,CE,Ensino Fundamental
+139,Respondeu formulário,186,Não identificado,0,0,30,1.5,BA,Técnico de Nível Médio
+140,Não respondeu,147,Terapeuta Ocupacional,50,120,4,0.0,PI,Mestrado Acadêmico
+141,Não respondeu,120,Enfermeiro,2,2,0,0.0,MA,Mestrado Acadêmico
+142,Não respondeu,265,Psicólogo,1,3,4,0.0,RR,Especialização
+143,Respondeu formulário,216,Farmacêutico,4,5,0,7.5,BA,Técnico de Nível Médio
+144,Respondeu formulário,243,Agente Comunitário de Saúde,40,40,10,8.5,MA,Mestrado Profissional
+145,Respondeu formulário,343,Estudante,50,120,4,4.0,AP,Técnico de Nível Médio
+146,Não respondeu,87,Fisioterapeuta,0,2,4,0.0,AP,Mestrado Acadêmico
+147,Não respondeu,315,Psicólogo,21,40,10,0.0,PE,Mestrado Acadêmico
+148,Respondeu formulário,5,Outros,29,40,200,1.0,AM,Residência Médica
+149,Respondeu formulário,27,Estudante,1,5,4,7.5,MA,Mestrado Profissional
+150,Respondeu formulário,352,Profissionais de Educação Física,21,40,200,0.0,RN,Especialização
+151,Respondeu formulário,207,Terapeuta Ocupacional,50,200,4,4.0,TO,Graduação Tecnológica
+152,Respondeu formulário,315,Não identificado,2,40,30,6.0,AP,Técnico de Nível Médio
+153,Respondeu formulário,119,Enfermeiro,6,8,10,10.0,PI,Doutorado
+154,Respondeu formulário,308,Nutricionista,0,0,0,1.0,ES,Graduação Tecnológica
+155,Respondeu formulário,103,Estudante,0,1,30,8.0,TO,Residência Médica
+156,Não respondeu,115,Biomédico,50,200,10,0.0,SC,Técnico de Nível Médio
+157,Respondeu formulário,66,Assistente Social,50,120,10,9.0,PE,Graduação
+158,Respondeu formulário,309,Técnico de Enfermagem,0,1,10,5.5,MG,Graduação
+159,Respondeu formulário,68,Outros,3,5,200,6.5,CE,Ensino Fundamental
+160,Respondeu formulário,75,Técnico de Enfermagem,7,15,2,8.0,RO,Ensino Fundamental
+161,Não respondeu,113,Biólogo,50,200,0,0.0,CE,Ensino Médio
+162,Respondeu formulário,41,Biomédico,0,0,0,3.5,ES,Não identificado
+163,Respondeu formulário,142,Terapeuta Ocupacional,50,200,2,5.0,AP,Técnico de Nível Médio
+164,Respondeu formulário,133,Biólogo,3,5,1,1.5,RR,Ensino Fundamental
+165,Respondeu formulário,50,Estudante,15,40,0,3.0,PR,Técnico de Nível Médio
+166,Respondeu formulário,103,Auxiliar de Enfermagem,0,1,0,7.0,MA,Técnico de Nível Médio
+167,Respondeu formulário,283,Biólogo,9,40,2,6.0,SC,Ensino Fundamental
+168,Respondeu formulário,104,Médico,0,0,1,3.5,MT,Não identificado
+169,Não respondeu,290,Psicólogo,0,0,0,0.0,RS,Residência Médica
+170,Respondeu formulário,235,Técnico de Enfermagem,0,0,0,6.0,CE,Graduação Tecnológica
+171,Não respondeu,342,Profissionais de Educação Física,7,120,0,0.0,RJ,Mestrado Acadêmico
+172,Respondeu formulário,325,Nutricionista,0,0,4,3.0,GO,Residência Médica
+173,Não respondeu,232,Auxiliar de Enfermagem,0,1,2,0.0,MG,Ensino Fundamental
+174,Não respondeu,359,Médico Veterinário,0,0,30,0.0,RO,Doutorado
+175,Não respondeu,307,Terapeuta Ocupacional,50,200,0,0.0,PB,Graduação Tecnológica
+176,Respondeu formulário,364,Médico,21,200,2,4.5,RN,Graduação Tecnológica
+177,Não respondeu,178,Assistente Social,0,0,1,0.0,SC,Doutorado
+178,Respondeu formulário,152,Dentista,0,0,2,2.0,MA,Residência Médica
+179,Respondeu formulário,173,Fonoaudiólogo,0,0,10,3.0,PA,Ensino Médio
+180,Não respondeu,335,Médico Veterinário,4,5,0,0.0,RO,Mestrado Acadêmico
+181,Respondeu formulário,125,Assistente Social,5,8,10,7.5,MS,Técnico de Nível Médio
+182,Respondeu formulário,129,Profissionais de Educação Física,12,120,10,3.5,PB,Não identificado
+183,Respondeu formulário,87,Psicólogo,4,5,0,10.0,RN,Residência Médica
+184,Respondeu formulário,163,Nutricionista,50,200,2,3.0,AL,Mestrado Acadêmico
+185,Respondeu formulário,248,Técnico de Enfermagem,1,2,30,9.0,GO,Ensino Fundamental
+186,Respondeu formulário,89,Outros,1,1,0,9.0,CE,Especialização
+187,Respondeu formulário,115,Assistente Social,0,0,0,9.5,MT,Graduação Tecnológica
+188,Respondeu formulário,136,Nutricionista,0,5,10,0.0,MG,Técnico de Nível Médio
+189,Não respondeu,323,Dentista,2,5,2,0.0,MT,Técnico de Nível Médio
+190,Não respondeu,19,Biomédico,13,15,2,0.0,AC,Graduação Tecnológica
+191,Respondeu formulário,60,Biólogo,3,8,10,8.5,CE,Não identificado
+192,Respondeu formulário,188,Terapeuta Ocupacional,1,8,4,4.0,AP,Doutorado
+193,Não respondeu,189,Profissionais de Educação Física,0,0,10,0.0,Não identificado,Residência Médica
+194,Respondeu formulário,129,Enfermeiro,1,1,200,8.5,RR,Especialização
+195,Respondeu formulário,232,Farmacêutico,7,8,4,9.5,SP,Residência Médica
+196,Não respondeu,26,Fonoaudiólogo,0,2,1,0.0,PE,Não identificado
+197,Não respondeu,222,Auxiliar de Enfermagem,2,8,200,0.0,PR,Mestrado Acadêmico
+198,Respondeu formulário,175,Não identificado,38,200,10,0.5,AM,Residência Multiprofissional
+199,Não respondeu,247,Médico,0,0,10,0.0,Não identificado,Especialização
+200,Respondeu formulário,135,Assistente Social,3,5,0,8.5,SE,Residência Médica

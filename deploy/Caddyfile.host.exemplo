@@ -1,0 +1,28 @@
+# Bloco para o Caddy instalado no sistema da vm-apps-sp (fora do Docker).
+# Trocar DOMINIO pelo endereço escolhido, acrescentar ao /etc/caddy/Caddyfile, validar e recarregar:
+#   sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+DOMINIO {
+	encode zstd gzip
+
+	# Senha única para gestores e tutores (recomendado: a tela de explicação mostra agregados da UNA-SUS).
+	# Gerar o hash na VM com:  caddy hash-password
+	# e descomentar as 3 linhas abaixo, trocando USUARIO e HASH.
+	# basic_auth {
+	#	USUARIO HASH
+	# }
+
+	reverse_proxy 127.0.0.1:3022
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	log {
+		output discard
+	}
+}
