@@ -7,10 +7,10 @@ Dois modos:
   p2p_privado: C:/Projetos/codigo/... -> C:/Projetos/privado/...) + dados/oof_all.parquet;
   pode ser trocado com --entrada ou pela variável P2P_OOF_ABANDONO.
 
-Em qualquer modo, o script lê só as colunas necessárias (alvo, probabilidade e as 3 de
-grupo, se existirem), não imprime nenhuma linha, calcula os agregados com
-nucleo/metricas.py e se recusa a gravar se a validação achar grupo visível com menos
-de 10 alunos.
+Em qualquer modo, o script lê só o alvo e a probabilidade, não imprime nenhuma linha,
+calcula os agregados com nucleo/metricas.py e se recusa a gravar se a validação falhar.
+Resultados por UF, profissão e escolaridade NÃO são publicados (decisão de 2026-12-01:
+o site é aberto); nucleo/metricas.py continua sabendo calculá-los, com supressão.
 
 Uso:
   python -X utf8 scripts/gerar_metricas_explicacao.py --modo exemplo
@@ -27,7 +27,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from nucleo.metricas import GRUPOS, calcular_metricas, escolher_colunas, validar  # noqa: E402
+from nucleo.metricas import calcular_metricas, escolher_colunas, validar  # noqa: E402
 
 SAIDA = RAIZ / "assets" / "metricas_explicacao.json"
 EXEMPLO = RAIZ / "exemplo" / "oof_sintetico.csv"
@@ -85,13 +85,10 @@ def main() -> None:
 
     todas = ler_colunas(entrada)
     alvo, proba = escolher_colunas(todas)
-    grupos_presentes = [c for c in GRUPOS if c in todas]
     print(f"Modo {args.modo}. Colunas no arquivo: {len(todas)}. Alvo: {alvo}. Probabilidade: {proba}.")
-    print(f"Colunas de grupo encontradas: {grupos_presentes or 'nenhuma (a seção por grupo fica vazia)'}")
 
-    df = ler(entrada, [alvo, proba, *grupos_presentes])
-    metricas = calcular_metricas(df[alvo].to_numpy(), df[proba].to_numpy(),
-                                 {c: df[c].tolist() for c in grupos_presentes})
+    df = ler(entrada, [alvo, proba])
+    metricas = calcular_metricas(df[alvo].to_numpy(), df[proba].to_numpy())
     del df
 
     problemas = validar(metricas)
@@ -103,10 +100,9 @@ def main() -> None:
     args.saida.parent.mkdir(parents=True, exist_ok=True)
     args.saida.write_text(json.dumps(metricas, ensure_ascii=False, indent=1), encoding="utf-8")
     r = metricas["resumo"]
-    suprimidos = sum(l["suprimido"] for g in metricas["grupos"] for l in g["linhas"])
     print(f"Gravado {args.saida} ({args.saida.stat().st_size / 1024:.0f} KB). n = {r['n']}, "
-          f"AUC = {r['auc']:.3f}, AP (abandono) = {r['ap']:.3f}, grupos suprimidos = {suprimidos}.")
-    print("Validação: nenhum grupo visível com menos de 10 alunos.")
+          f"AUC = {r['auc']:.3f}, AP (abandono) = {r['ap']:.3f}. Sem resultados por grupo.")
+    print("Validação ok.")
 
 
 if __name__ == "__main__":

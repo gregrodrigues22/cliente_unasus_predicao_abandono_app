@@ -7,7 +7,7 @@ Aqui fica só a descrição, para escrever e testar o código com a amostra em `
 - O que é: predições fora da dobra (OOF) da validação cruzada do modelo CatBoost de abandono.
 - Uma linha representa: uma matrícula de aluno em um curso da UNA-SUS (dado individual).
 - Tamanho aproximado (linhas): cerca de 219 mil, segundo o Greg; 4.187 KB.
-- Quem lê: só `scripts/gerar_metricas_explicacao.py --modo real`, que usa apenas `y_true`, `y_pred_proba` e as 3 colunas de grupo, não imprime linhas e grava só agregados em `assets/metricas_explicacao.json`.
+- Quem lê: só `scripts/gerar_metricas_explicacao.py --modo real`, que usa apenas `y_true` e `y_pred_proba` (sem colunas de grupo desde 2026-12-01), não imprime linhas e grava só agregados em `assets/metricas_explicacao.json`.
 - Colunas (nomes conferidos com `pyarrow.parquet.read_schema` em 2026-12-01; tipos e faixas segundo o código do legado e o treino):
 
 | coluna | tipo | descrição | valores possíveis ou faixa |

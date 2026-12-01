@@ -37,17 +37,17 @@ _legado/                  clone do app antigo SEM o parquet, só consulta (fora 
 | Fonte | Onde fica | Sensível? | Como o Claude acessa |
 |---|---|---|---|
 | OOF da validação (`oof_all.parquet`, cerca de 219 mil matrículas segundo o Greg: row_id, fold, y_true, y_pred_proba e as 9 features) | pasta privada, `dados\` | sim, dado individual de aluno | não acessa; só o esquema (nomes das colunas) |
-| Métricas agregadas | `assets/metricas_explicacao.json` | não (agregado, grupos com n < 10 suprimidos) | leitura direta |
+| Métricas agregadas | `assets/metricas_explicacao.json` | não (agregado; sem resultados por UF, profissão ou escolaridade, porque o site é aberto) | leitura direta |
 | Matrículas e OOF sintéticos | `exemplo/` | não | leitura direta |
 | Modelo | `modelos/model.cbm` | não contém linhas da base | leitura direta |
 
 ## Deploy
-VM compartilhada `vm-apps-sp`, Docker publicado só em `127.0.0.1:3022`, atrás do Caddy do sistema, com senha única recomendada (`deploy/Caddyfile.host.exemplo`). Roteiro em `docs/deploy_vm.md`. Deploy é sempre do Greg ou com o ok dele.
+VM compartilhada `vm-apps-sp`, Docker publicado só em `127.0.0.1:3022`, atrás do Caddy do sistema, sem senha por decisão do Greg (site aberto em https://app-predicaoabandonocurso.patients2python.com.br). Roteiro em `docs/deploy_vm.md`. Deploy é sempre do Greg ou com o ok dele.
 
 ## Regras deste projeto
 - Dado individual de aluno NUNCA entra na pasta de código nem no repositório: nada de `.parquet`, CSV real, `row_id` ou linha da base. O OOF fica só na pasta privada e só o Greg o lê, em modo real.
 - As telas mostram só probabilidades da simulação digitada e agregados. Não existe explicação local de matrícula real (o legado tinha; foi removida).
-- Todo agregado por grupo passa pela supressão de `nucleo/metricas.py` (n < 10 e supressão secundária) e pela `validar()`; o script recusa gravar se ela falhar.
+- O site é aberto: não publicar resultados por UF, profissão ou escolaridade sem ok do Greg e da UNA-SUS. Se voltar a publicar, todo agregado por grupo passa pela supressão de `nucleo/metricas.py` (n < 10 e supressão secundária) e pela `validar()`; o script recusa gravar se ela falhar.
 - Nunca abrir, ler ou imprimir o `oof_all.parquet`. Para conferir colunas, só `pyarrow.parquet.read_schema(...).names`.
 - `_legado/` é só consulta: nunca commit nem push nele. Clonar sempre sem o parquet (sparse-checkout com aspas simples no Git Bash).
 - Toda mudança em `nucleo/predicao.py` precisa manter `tests/test_paridade.py` passando.

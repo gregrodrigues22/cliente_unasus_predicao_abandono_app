@@ -4,7 +4,7 @@ import reflex as rx
 
 from abandono.componentes.layout import NAVY, TEAL, cartao, chip, container, hero, pagina_base, titulo_cartao
 from abandono.estado_explicacao import (
-    OTIMIZACOES, EstadoExplicacao as E, inteiro, limiares_publicados, metricas, num, opcoes_grupo,
+    OTIMIZACOES, EstadoExplicacao as E, inteiro, limiares_publicados, metricas, num,
 )
 from nucleo.predicao import FEATURES, ROTULOS, metadados
 
@@ -60,7 +60,7 @@ TEXTO_INTERPRETAR = """
 TEXTO_BOAS_PRATICAS = """
 - Defina **limiares operacionais** (por exemplo, alerta se a probabilidade de abandono for ≥ 0,55) conforme o
   **custo e o benefício** das ações.
-- Monitore as **métricas por subgrupos** (UF, profissão, escolaridade) para equidade.
+- Monitore internamente as **métricas por subgrupos** (UF, profissão, escolaridade) para equidade; elas não são publicadas nesta tela.
 - **Recalibre ou retreine** periodicamente (sazonalidade, mudança de público).
 - O desempenho aqui é **OOF**; avalie também em produção. Os resultados são **probabilísticos**, não determinísticos.
 """
@@ -253,22 +253,6 @@ def _decis_e_calibracao() -> rx.Component:
     )
 
 
-def _grupos() -> rx.Component:
-    opcoes = list(opcoes_grupo())
-    if not opcoes:
-        return rx.callout("As métricas publicadas não trazem colunas de UF, escolaridade ou profissão.",
-                          icon="info", color_scheme="gray", width="100%")
-    return rx.vstack(
-        rx.select(opcoes, value=E.grupo_rotulo, on_change=E.definir_grupo, width=["100%", "320px"]),
-        _tabela(["Grupo", "Matrículas", "Taxa de abandono observada", "P(abandono) média prevista"],
-                E.linhas_grupo, ["grupo", "n", "taxa", "p_media"]),
-        rx.text(f"Grupos com menos de {metricas()['n_min_grupo']} matrículas aparecem como \"suprimido\". Se a soma "
-                "dos suprimidos ainda for pequena, o menor grupo seguinte também é suprimido, para que nenhum grupo "
-                "pequeno possa ser deduzido por subtração do total.", size="1", color=rx.color("gray", 10)),
-        spacing="3", width="100%",
-    )
-
-
 def _aba(titulo: str, *conteudo: rx.Component) -> rx.Component:
     return rx.tabs.content(rx.vstack(*conteudo, spacing="4", width="100%", padding_top="16px"), value=titulo)
 
@@ -276,14 +260,13 @@ def _aba(titulo: str, *conteudo: rx.Component) -> rx.Component:
 def pagina_explicacao() -> rx.Component:
     m = metricas()
     r = m["resumo"]
-    abas = ["Desempenho", "Limiar de decisão", "Calibração", "Subgrupos", "Metodologia"]
+    abas = ["Desempenho", "Limiar de decisão", "Calibração", "Metodologia"]
     return pagina_base(
         "explicacao",
         hero("O modelo", "Como o modelo estima o risco de abandono",
-             "Desempenho medido em validação cruzada, escolha do limiar de alerta, calibração e resultados por "
-             "subgrupo. Tudo calculado a partir de agregados: nenhum dado individual de aluno aparece aqui.",
+             "Desempenho medido em validação cruzada, escolha do limiar de alerta e calibração. Tudo calculado a partir de agregados: nenhum dado individual de aluno aparece aqui.",
              rx.flex(chip("database", f"{inteiro(r['n'])} matrículas"), chip("cpu", "CatBoost · 9 variáveis"),
-                     chip("shield-check", f"grupos com menos de {m['n_min_grupo']} alunos suprimidos"),
+                     chip("shield-check", "só agregados, nenhum dado de aluno"),
                      wrap="wrap", gap="8px", margin_top="6px")),
         container(
             rx.grid(
@@ -301,9 +284,6 @@ def pagina_explicacao() -> rx.Component:
                 _aba("Desempenho", _desempenho()),
                 _aba("Limiar de decisão", cartao(_limiar())),
                 _aba("Calibração", _decis_e_calibracao()),
-                _aba("Subgrupos", cartao(titulo_cartao("users", "Resultados por subgrupo",
-                                                      "Equidade e operação: compare a taxa observada com a prevista"),
-                                         _grupos())),
                 _aba("Metodologia", _textos(), cartao(titulo_cartao("settings-2", "Metadados do modelo"),
                                                       _metadados())),
                 default_value="Desempenho", width="100%", margin_top="20px",

@@ -78,28 +78,11 @@ def acuracia(l: dict) -> float:
     return _div(l["vp"] + l["vn"], l["vp"] + l["vn"] + l["fp"] + l["fn"])
 
 
-def linhas_grupo(coluna: str) -> list[dict[str, str]]:
-    for g in metricas()["grupos"]:
-        if g["coluna"] == coluna:
-            return [{"grupo": l["grupo"],
-                     "n": "suprimido" if l["suprimido"] else inteiro(l["n"]),
-                     "taxa": "n/d" if l["suprimido"] else f"{num(100 * l['taxa_observada'], 1)}%",
-                     "p_media": "n/d" if l["suprimido"] else f"{num(100 * l['p_media'], 1)}%"}
-                    for l in g["linhas"]]
-    return []
-
-
-def opcoes_grupo() -> dict[str, str]:
-    """Rótulo -> coluna, só das variáveis presentes no JSON."""
-    return {g["rotulo"]: g["coluna"] for g in metricas()["grupos"]}
-
-
 class EstadoExplicacao(rx.State):
     limiar_manual: float = limiar_inicial()
     otimizacao: str = OTIMIZACOES[0]
     usar_sugerido: bool = False
     normalizar: bool = True
-    grupo_rotulo: str = next(iter(opcoes_grupo()), "")
 
     @rx.var
     def texto_limiar_manual(self) -> str:
@@ -136,10 +119,6 @@ class EstadoExplicacao(rx.State):
     def relatorio(self) -> list[dict[str, str]]:
         return relatorio(linha_do_limiar(self.limiar_efetivo))
 
-    @rx.var
-    def linhas_grupo(self) -> list[dict[str, str]]:
-        return linhas_grupo(opcoes_grupo().get(self.grupo_rotulo, ""))
-
     @rx.event
     def definir_limiar(self, valor: list[int | float]):
         self.limiar_manual = linha_do_limiar(float(valor[0]))["limiar"]
@@ -156,8 +135,3 @@ class EstadoExplicacao(rx.State):
     @rx.event
     def definir_normalizar(self, valor: bool):
         self.normalizar = bool(valor)
-
-    @rx.event
-    def definir_grupo(self, valor: str):
-        if valor in opcoes_grupo():
-            self.grupo_rotulo = valor
